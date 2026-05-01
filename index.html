@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Amber - Premium luxury café. Experience the essence of luxury coffee and pastries.">
+    <title>Amber | Premium Luxury Café</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader / Intro Overlay -->
+    <div class="intro-overlay">
+        <div class="intro-logo">AMBER.</div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <!-- Navigation / Toolbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo nav-logo">AMBER.</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#play">Play With Us</a></li>
+                <li><a href="#checkout">Order</a></li>
+                <li><a href="#story">Our Story</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="cart-icon-btn magnetic" id="cart-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+                <div class="mobile-menu-toggle">
+                    <span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-cart-btn magnetic" id="close-cart">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <!-- Items injected by JS -->
+        </div>
+        <div class="cart-fees-section">
+            <div class="cart-tips">
+                <h4>Add a Tip</h4>
+                <div class="tip-options">
+                    <button class="tip-btn active" data-tip="0">No Tip</button>
+                    <button class="tip-btn" data-tip="5%">5%</button>
+                    <button class="tip-btn" data-tip="10%">10%</button>
+                    <button class="tip-btn custom-tip-btn">Custom</button>
+                </div>
+                <input type="number" id="custom-tip-input" class="custom-tip-input" placeholder="EGP" style="display:none;">
+            </div>
+            <div class="fee-row"><span>Subtotal</span><span id="cart-subtotal">0.00 EGP</span></div>
+            <div class="fee-row"><span>Tip</span><span id="cart-tip-amt">0.00 EGP</span></div>
+            <div class="fee-row text-secondary"><span>Service Fee</span><span>25.00 EGP</span></div>
+            <div class="fee-row text-secondary"><span>Packaging Fee</span><span>15.00 EGP</span></div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Final Total</span>
+                <span id="cart-total-price">0.00 EGP</span>
+            </div>
+            <button class="btn btn-primary full-width magnetic" id="cart-checkout-btn">Proceed to Order</button>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="success-modal-overlay" id="success-modal">
+        <div class="success-modal-content">
+            <div class="success-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            </div>
+            <h2>Order Confirmed</h2>
+            <p>Your Amber order is being prepared. It will be ready for pickup soon.</p>
+            <button class="btn btn-outline close-success-btn magnetic" id="close-success">Return to Home</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-image-wrapper">
+            <img src="assets/images/hero_pour.png" alt="Pouring Coffee" class="hero-image" id="hero-img">
+            
+            <!-- Floating Product Cards -->
+            <div class="floating-card fc-1">
+                <img src="image/hot drinks/Espresso _ Classic.png" onerror="this.src='assets/images/product1.png'">
+                <div class="fc-info">
+                    <span>Espresso</span>
+                    <strong>75 EGP</strong>
+                </div>
+            </div>
+            <div class="floating-card fc-2">
+                <img src="image/image2.jpg" onerror="this.src='assets/images/product1.png'">
+                <div class="fc-info">
+                    <span>Signature Dessert</span>
+                    <strong>190 EGP</strong>
+                </div>
+            </div>
+            <div class="floating-card fc-3">
+                <img src="image/cold drinks/Iced Latte _ Side Glow.png" onerror="this.src='assets/images/product1.png'">
+                <div class="fc-info">
+                    <span>Iced Latte</span>
+                    <strong>115 EGP</strong>
+                </div>
+            </div>
+        </div>
+        
+        <canvas id="steam-canvas" class="steam-canvas"></canvas>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <div class="hero-logo-container">
+                <h1 class="hero-brand-name">AMBER</h1>
+            </div>
+            <h2 class="hero-headline text-amber">Crafted Warmth. Poured in Amber.</h2>
+            <p class="hero-subtitle">A premium café experience blending specialty coffee, cold creations, artisan desserts, and cinematic taste.</p>
+            <div class="hero-cta">
+                <a href="#menu" class="btn btn-primary magnetic">Explore Menu</a>
+                <a href="#play" class="btn btn-secondary magnetic">Play With Us</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Menu Section -->
+        <section id="menu" class="section-card-wrapper slide-in-left">
+            <div class="content-card tilt-card menu-wrapper-card">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="menu-header">
+                        <h2 class="section-title text-center">Curated <span class="text-amber">Menu.</span></h2>
+                        <div class="category-switcher">
+                            <button class="cat-btn active magnetic" data-filter="cold">Cold Drinks</button>
+                            <button class="cat-btn magnetic" data-filter="hot">Hot Drinks</button>
+                            <button class="cat-btn magnetic" data-filter="dessert">Dessert</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-grid" id="menu-grid">
+                        <!-- Items injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Play With Us Section -->
+        <section id="play" class="section-card-wrapper slide-in-right">
+            <div class="content-card tilt-card interactive-card">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="quiz-container" id="quiz-container">
+                        
+                        <!-- Intro Screen -->
+                        <div class="quiz-screen active" id="quiz-intro">
+                            <div class="quiz-icon text-amber">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                                </svg>
+                            </div>
+                            <h2 class="section-title">Play With <span class="text-amber">Us.</span></h2>
+                            <p class="section-desc">Unsure what to order? Let the Oracle of Amber guide your taste buds. Answer 3 quick questions to discover your perfect match.</p>
+                            <button class="btn btn-primary magnetic" id="quiz-start-btn">Consult the Oracle</button>
+                        </div>
+
+                        <!-- Question 1 -->
+                        <div class="quiz-screen" id="quiz-q1">
+                            <div class="quiz-progress"><div class="progress-bar" style="width: 33%"></div></div>
+                            <h3 class="quiz-question">What mood are you in today?</h3>
+                            <div class="quiz-options">
+                                <button class="quiz-opt-btn magnetic" data-ans="calm">Calm</button>
+                                <button class="quiz-opt-btn magnetic" data-ans="energetic">Energetic</button>
+                                <button class="quiz-opt-btn magnetic" data-ans="sweet">Sweet</button>
+                                <button class="quiz-opt-btn magnetic" data-ans="adventurous">Adventurous</button>
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="quiz-screen" id="quiz-q2">
+                            <div class="quiz-progress"><div class="progress-bar" style="width: 66%"></div></div>
+                            <h3 class="quiz-question">Do you prefer your drink cold or hot?</h3>
+                            <div class="quiz-options">
+                                <button class="quiz-opt-btn magnetic" data-ans="cold">Cold</button>
+                                <button class="quiz-opt-btn magnetic" data-ans="hot">Hot</button>
+                                <button class="quiz-opt-btn magnetic" data-ans="surprise">Surprise me</button>
+                            </div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="quiz-screen" id="quiz-q3">
+                            <div class="quiz-progress"><div class="progress-bar" style="width: 100%"></div></div>
+                            <h3 class="quiz-question">What flavor profile do you love most?</h3>
+                            <div class="quiz-options">
+                                <button class="quiz-opt-btn magnetic" data-ans="chocolate">Chocolate</button>
+                                <button class="quiz-opt-btn magnetic" data-ans="caramel">Caramel</button>
+                                <button class="quiz-opt-btn magnetic" data-ans="vanilla">Vanilla</button>
+                                <button class="quiz-opt-btn magnetic" data-ans="coffee">Coffee Strong</button>
+                                <button class="quiz-opt-btn magnetic" data-ans="fruity">Fruity</button>
+                                <button class="quiz-opt-btn magnetic" data-ans="creamy">Creamy</button>
+                            </div>
+                        </div>
+
+                        <!-- Analyzing Screen -->
+                        <div class="quiz-screen" id="quiz-analyzing">
+                            <div class="pulse-glow quiz-icon text-amber">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                                </svg>
+                            </div>
+                            <h3>Consulting...</h3>
+                            <p class="text-secondary">Analyzing your cinematic aura.</p>
+                        </div>
+
+                        <!-- Result Screen -->
+                        <div class="quiz-screen" id="quiz-result">
+                            <!-- Result injected by JS -->
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Section -->
+        <section id="checkout" class="section-card-wrapper slide-in-left">
+            <div class="content-card tilt-card checkout-card">
+                <div class="card-glow"></div>
+                <div class="card-inner checkout-grid">
+                    <div class="checkout-form-container">
+                        <h2 class="section-title">Secure <span class="text-amber">Order.</span></h2>
+                        <form class="checkout-form" id="checkout-form">
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label>Full Name</label>
+                                    <input type="text" id="order-name" required placeholder="John Doe">
+                                </div>
+                                <div class="form-group half">
+                                    <label>Phone Number</label>
+                                    <input type="tel" id="order-phone" required placeholder="+20 100 000 0000">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Pickup Time</label>
+                                <select required class="custom-select" id="order-time">
+                                    <option value="asap">ASAP (10-15 mins)</option>
+                                    <option value="30m">In 30 Minutes</option>
+                                    <option value="1h">In 1 Hour</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Payment Method</label>
+                                <div class="payment-methods">
+                                    <label class="pay-method-card">
+                                        <input type="radio" name="payment" value="cash" checked>
+                                        <div class="pay-card-content">
+                                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+                                            <span>Cash on Pickup</span>
+                                        </div>
+                                    </label>
+                                    <label class="pay-method-card">
+                                        <input type="radio" name="payment" value="card">
+                                        <div class="pay-card-content">
+                                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                                            <span>Credit/Debit Card</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="card-details-wrapper" id="card-details" style="display: none;">
+                                <div class="form-group">
+                                    <label>Card Number</label>
+                                    <input type="text" placeholder="0000 0000 0000 0000" maxlength="19">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group half">
+                                        <label>Expiry Date</label>
+                                        <input type="text" placeholder="MM/YY" maxlength="5">
+                                    </div>
+                                    <div class="form-group half">
+                                        <label>CVV</label>
+                                        <input type="text" placeholder="123" maxlength="3">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Order Notes</label>
+                                <textarea rows="3" placeholder="Extra caramel, oat milk..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary full-width magnetic">Place Order</button>
+                        </form>
+                    </div>
+                    <div class="checkout-summary">
+                        <div class="glass-panel">
+                            <h3>Order Summary</h3>
+                            <div id="checkout-items" class="checkout-items-list">
+                                <!-- Injected by JS -->
+                            </div>
+                            <div class="checkout-fees mt-2">
+                                <div class="fee-row"><span>Subtotal</span><span id="chk-subtotal">0.00 EGP</span></div>
+                                <div class="fee-row"><span>Tip</span><span id="chk-tip">0.00 EGP</span></div>
+                                <div class="fee-row text-secondary"><span>Service Fee</span><span>25.00 EGP</span></div>
+                                <div class="fee-row text-secondary"><span>Packaging Fee</span><span>15.00 EGP</span></div>
+                            </div>
+                            <div class="checkout-total mt-2">
+                                <strong>Final Total</strong>
+                                <strong id="chk-total" class="text-amber">0.00 EGP</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section id="story" class="section-card-wrapper slide-in-right">
+            <div class="content-card tilt-card">
+                <div class="card-glow"></div>
+                <div class="card-inner our-story-grid">
+                    <div class="story-text">
+                        <h2 class="section-title">Our <span class="text-amber">Story.</span></h2>
+                        <p class="section-desc">Amber was born from the warmth of roasted coffee, golden light, and quiet moments shared between people. We believe every cup should feel personal, every dessert should feel crafted, and every visit should feel cinematic. From our first pour to your final sip, Amber is designed to be more than a café — it is a mood, a memory, and a refined daily ritual.</p>
+                        
+                        <div class="quote-card">
+                            <p class="quote-text">"Every cup carries a little light."</p>
+                        </div>
+                    </div>
+                    <div class="story-visuals">
+                        <div class="story-img-main img-parallax">
+                            <img src="image/image4.jpg" alt="Amber Interior">
+                        </div>
+                        <div class="story-img-secondary img-parallax">
+                            <img src="image/image5.jpg" alt="Crafted Pastries" onerror="this.src='assets/images/product1.png'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <section id="footer-section" class="section-card-wrapper slide-in-left">
+            <div class="content-card footer-card">
+                <div class="card-inner footer-grid">
+                    <div class="footer-brand">
+                        <h2 class="logo">AMBER.</h2>
+                        <p class="footer-desc">Redefining the luxury café experience through artisanal coffee, elegant aesthetics, and impeccable service.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Explore</h4>
+                        <ul>
+                            <li><a href="#menu">Menu</a></li>
+                            <li><a href="#play">Play With Us</a></li>
+                            <li><a href="#checkout">Order</a></li>
+                            <li><a href="#story">Our Story</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-social">
+                        <h4>Follow Us</h4>
+                        <div class="social-icons">
+                            <a href="#" class="magnetic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                            <a href="#" class="magnetic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg></a>
+                            <a href="#" class="magnetic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Amber Café. All rights reserved.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
